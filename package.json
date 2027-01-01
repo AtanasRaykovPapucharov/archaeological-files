@@ -1,0 +1,36 @@
+{
+  "name": "archaeological-files",
+  "version": "1.0.0",
+  "description": "Археологически досиета — The Archaeological Files. Interactive mystery novel, detective game and world heritage explorer.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "validate": "node tests/validate-content.mjs",
+    "test": "node tests/validate-content.mjs && node tests/story-paths.mjs",
+    "media": "node scripts/fetch-media.mjs",
+    "build:hosted": "VITE_ONLINE_TILES=false VITE_LOCAL_PHOTOS=true quasar build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource-variable/commissioner": "^6.0.2",
+    "@fontsource-variable/vollkorn": "^6.0.2",
+    "@fontsource/old-standard-tt": "^6.0.2",
+    "@fontsource/pt-mono": "^6.0.0",
+    "@quasar/extras": "^2.1.0",
+    "maplibre-gl": "^6.23.1",
+    "pinia": "^3.0.4",
+    "quasar": "^2.37.0",
+    "topojson-client": "^3.1.0",
+    "vue": "^3.5.49",
+    "vue-i18n": "^11.7.3",
+    "vue-router": "^4.6.5",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^2.6.2"
+  }
+}

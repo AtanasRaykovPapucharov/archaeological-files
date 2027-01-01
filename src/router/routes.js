@@ -1,0 +1,38 @@
+const p = (name) => () => import(`../pages/${name}.vue`)
+export default [
+  { path: '/', component: () => import('layouts/MainLayout.vue'), children: [
+    { path: '', component: p('HomePage') },
+    { path: 'book', component: p('BookPage') },
+    { path: 'case', component: p('InvestigationPage') },
+    { path: 'board', component: p('EvidenceBoardPage') },
+    { path: 'suspects/:id?', name: 'suspects', component: p('SuspectsPage') },
+    { path: 'map', component: p('WorldMapPage') },
+    { path: 'artefacts', component: p('ArtefactsPage') },
+    { path: 'artefacts/:id', component: p('ArtefactDetailsPage') },
+    { path: 'compare', component: p('ComparePage') },
+    { path: 'sites', component: p('ArchaeologicalSitesPage') },
+    { path: 'sites/:id', component: p('SiteDetailsPage') },
+    { path: 'museums', component: p('MuseumsPage') },
+    { path: 'museums/:id', component: p('MuseumDetailsPage') },
+    { path: 'museums/:id/tour', component: p('MuseumTourPage') },
+    { path: 'mysteries', component: p('MysteryArchivePage') },
+    { path: 'mysteries/:id', component: p('MysteryDetailsPage') },
+    { path: 'dona', component: p('DonaPage') },
+    { path: 'art-crime', component: p('ArtCrimePage') },
+    { path: 'art-crime/:id', component: p('CrimeDetailsPage') },
+    { path: 'encyclopedia', component: p('EncyclopediaPage') },
+    { path: 'encyclopedia/:id', component: p('ArticlePage') },
+    { path: 'timeline', component: p('TimelinePage') },
+    { path: 'civilizations/:id?', component: p('CivilizationExplorerPage') },
+    { path: 'symbols/:id?', component: p('SymbolsPage') },
+    { path: 'people/:id?', component: p('PeoplePage') },
+    { path: 'photos', component: p('PhotoArchivePage') },
+    { path: 'forgery-lab', component: p('ForgeryLabPage') },
+    { path: 'today', component: p('TodayPage') },
+    { path: 'secret', component: p('SecretArchivePage') },
+    { path: 'collection', component: p('MyCollectionPage') },
+    { path: 'journal', component: p('ResearchJournalPage') },
+    { path: 'profile', component: p('ProfilePage') },
+    { path: ':rest(.*)*', component: p('NotFoundPage') }
+  ] }
+]

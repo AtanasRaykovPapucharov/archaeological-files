@@ -1,0 +1,37 @@
+/* Design tokens. Two rooms of one archive: night (dark) and reading room (light). */
+@import '@fontsource/old-standard-tt/cyrillic-ext-400.css';
+@import '@fontsource/old-standard-tt/cyrillic-400.css';
+@import '@fontsource/old-standard-tt/latin-ext-400.css';
+@import '@fontsource/old-standard-tt/latin-400.css';
+@import '@fontsource/old-standard-tt/cyrillic-700.css';
+@import '@fontsource/old-standard-tt/latin-700.css';
+@import '@fontsource-variable/vollkorn/index.css';
+@import '@fontsource-variable/vollkorn/wght-italic.css';
+@import '@fontsource-variable/commissioner/index.css';
+@import '@fontsource/pt-mono/400.css';
+
+:root {
+  --display: 'Old Standard TT', 'Times New Roman', serif;
+  --prose: 'Vollkorn Variable', Georgia, serif;
+  --ui: 'Commissioner Variable', 'Segoe UI', sans-serif;
+  --mono: 'PT Mono', 'Courier New', monospace;
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --page: 1240px;
+}
+body.body--dark {
+  color-scheme: dark;
+  --bg: #0d1626; --bg2: #111d31; --panel: #16243c; --panel2: #1e2f4c;
+  --ink: #efe6d2; --ink2: #c5bfae; --muted: #9c9a8e;
+  --gold: #d0ab62; --goldink: #17130a; --wine: #7b2036; --winetext: #e39aa8; --bronze: #a98152;
+  --rule: rgba(208, 171, 98, .26); --rule2: rgba(239, 230, 210, .12);
+  --paper: #e6d9bb; --paperink: #241c12; --shade: rgba(0, 0, 0, .5);
+}
+body.body--light {
+  color-scheme: light;
+  --bg: #e8dec7; --bg2: #ded2b6; --panel: #f3ebd8; --panel2: #e2d6bb;
+  --ink: #182135; --ink2: #3c4457; --muted: #626459;
+  --gold: #7d5816; --goldink: #fbf5e6; --wine: #6d1a2f; --winetext: #7d1f37; --bronze: #7a5a33;
+  --rule: rgba(90, 62, 20, .32); --rule2: rgba(24, 33, 53, .14);
+  --paper: #fbf5e4; --paperink: #241c12; --shade: rgba(60, 40, 10, .22);
+}
