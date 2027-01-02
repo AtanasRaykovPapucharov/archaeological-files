@@ -10,7 +10,7 @@ export default [
     sig: L('Най-старото обработено злато, открито в такова количество, и ранно доказателство за рязко социално неравенство в Европа.', 'The oldest worked gold found in such quantity, and early evidence of sharp social inequality in Europe.'), debate: null,
     prov: [['1972', L('Случайно открити при изкоп', 'Found by chance during trenching')], ['1972–1991', L('Системни разкопки', 'Systematic excavation')], ['днес|today', L('Варненски археологически музей и Национален исторически музей', 'Varna Archaeological Museum and National Museum of History')]],
     rel: ['panagyurishte-treasure', 'valchitran-treasure', 'mask-agamemnon'], tags: ['gold', 'burial', 'bulgaria'],
-    sources: [src.wiki('Varna Necropolis', 'Varna_Necropolis'), src.book('T. Higham et al., “New perspectives on the Varna cemetery”, Antiquity 81 (2007)'), src.web('Varna Archaeological Museum', 'https://www.archaeo.museumvarna.com/en/')]
+    sources: [src.wiki('Varna Necropolis', 'Varna_Necropolis'), src.book('T. Higham et al., “New perspectives on the Varna cemetery”, Antiquity 81 (2007)'), src.web('Varna Archaeological Museum', 'https://www.museumvarna.com/en/exposures/archaeological-museum/')]
   },
   {
     id: 'valchitran-treasure', type: 'treasure', name: L('Вълчитрънско златно съкровище', 'Valchitran Treasure'), alt: ['Vulchitrun'], period: 'bronze', year: -1300, civ: 'thrace', country: 'BG', date: L('Късна бронзова епоха, ок. XVI–XII в. пр.Хр.', 'Late Bronze Age, c. 16th–12th century BC'), origin: null,
@@ -21,7 +21,7 @@ export default [
     debate: L('Намерено е без археологически контекст, затова датировката почива на стилови сравнения.', 'It was found without archaeological context, so the date rests on stylistic comparison.'),
     prov: [['1924', L('Изорано в лозе; част от съдовете са нарязани от намирачите', 'Ploughed up in a vineyard; some vessels were cut up by the finders')], ['1925', L('Купено за Народния музей в София', 'Bought for the National Museum in Sofia')]],
     rel: ['varna-gold', 'panagyurishte-treasure', 'rogozen-treasure'], tags: ['gold', 'bulgaria', 'thrace'],
-    sources: [src.wiki('Vulchitrun Treasure', 'Vulchitrun_Treasure'), src.web('National Archaeological Institute with Museum', 'https://naim.bg/en')]
+    sources: [src.wiki('Vulchitrun Treasure', 'Vulchitrun_Treasure'), src.web('National Archaeological Institute with Museum', 'https://naim.bg/en/content/category/300/53/')]
   },
   {
     id: 'panagyurishte-treasure', type: 'treasure', name: L('Панагюрско златно съкровище', 'Panagyurishte Treasure'), alt: [], period: 'classical', year: -300, civ: 'thrace', country: 'BG', date: L('Края на IV – началото на III в. пр.Хр.', 'Late 4th – early 3rd century BC'), origin: L('Вероятно работилница в Лампсак', 'Probably a workshop in Lampsacus'),
@@ -31,7 +31,7 @@ export default [
     sig: L('Царски сервиз за пир, който съчетава гръцка митология, персийски форми и тракийска поръчка.', 'A royal drinking set that combines Greek mythology, Persian shapes and a Thracian patron.'), debate: null,
     prov: [['1949', L('Намерено от работници в керемидена фабрика', 'Found by workers at a tile factory')], ['след 1949|after 1949', L('Археологически музей, Пловдив; често гостува в София, Панагюрище и чужбина', 'Archaeological Museum, Plovdiv; often shown in Sofia, Panagyurishte and abroad')]],
     rel: ['rogozen-treasure', 'seuthes-head', 'varna-gold'], tags: ['gold', 'bulgaria', 'thrace'],
-    sources: [src.wiki('Panagyurishte Treasure', 'Panagyurishte_Treasure'), src.web('Regional Archaeological Museum – Plovdiv', 'https://www.archaeologicalmuseumplovdiv.org/')]
+    sources: [src.wiki('Panagyurishte Treasure', 'Panagyurishte_Treasure'), src.web('Regional Archaeological Museum – Plovdiv', 'https://archaeologicalmuseumplovdiv.org/')]
   },
   {
     id: 'rogozen-treasure', type: 'treasure', name: L('Рогозенско сребърно съкровище', 'Rogozen Treasure'), alt: [], period: 'classical', year: -400, civ: 'thrace', country: 'BG', date: L('V–IV в. пр.Хр.', '5th–4th century BC'), origin: null,
@@ -51,7 +51,7 @@ export default [
     sig: L('Един от най-силните индивидуални портрети на елинистическата епоха.', 'One of the most powerful individual portraits of the Hellenistic age.'), debate: null,
     prov: [['2004', L('Открита при редовни разкопки', 'Found in a regular excavation')], ['след 2004|after 2004', L('НАИМ – БАН, София; показвана в Лувъра и музея „Гети“', 'NAIM – BAS, Sofia; exhibited at the Louvre and the Getty Museum')]],
     rel: ['panagyurishte-treasure', 'rogozen-treasure'], tags: ['bulgaria', 'thrace', 'burial'],
-    sources: [src.wiki('Seuthes III', 'Seuthes_III'), src.web('National Archaeological Institute with Museum', 'https://naim.bg/en')]
+    sources: [src.wiki('Seuthes III', 'Seuthes_III'), src.web('National Archaeological Institute with Museum', 'https://naim.bg/en/content/category/300/53/')]
   },
   {
     id: 'cotofenesti-helmet', type: 'weapon', name: L('Златният шлем от Коцофенещи', 'Helmet of Coțofenești'), alt: ['Coiful de la Coțofenești'], period: 'classical', year: -450, civ: 'dacia', country: 'RO', date: L('ок. 450 г. пр.Хр.', 'c. 450 BC'), origin: null,

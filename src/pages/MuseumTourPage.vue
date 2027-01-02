@@ -16,7 +16,7 @@ onMounted(() => { addEventListener('keydown', key); go(0) }); onBeforeUnmount(()
 </script>
 <template>
   <NotFound v-if="!a" to="/museums" />
-  <q-page v-else class="tour"><div class="wrap g"><div class="pic"><transition name="fade" mode="out-in"><PhotoPlate :key="a.id" :media="a.id" :name="l(a.name)" ratio="1" fit="contain" credit eager /></transition></div>
+  <q-page v-else class="tour"><div class="wrap g"><div class="pic"><transition name="fade" mode="out-in"><PhotoPlate :key="a.id" :media="a.id" :name="l(a.name)" ratio="1" fit="contain" sizes="(max-width: 900px) 94vw, 700px" credit eager /></transition></div>
     <div class="tx"><p class="small">{{ l(m.name) }}, {{ t('tour.stop', { a: i + 1, b: items.length }) }}</p><h1>{{ l(a.name) }}</h1><p class="muted">{{ l(a.date) }}</p><p class="prose">{{ l(a.desc) }}</p><p class="prose">{{ l(a.sig) }}</p>
       <div class="row2"><button class="btn" :disabled="!i" @click="go(-1)"><q-icon name="chevron_left" />{{ t('tour.prev') }}</button><button v-if="i < items.length - 1" class="btn main" @click="go(1)">{{ t('tour.next') }}<q-icon name="chevron_right" /></button><router-link v-else class="btn main" :to="`/museums/${m.id}`">{{ t('tour.end') }}</router-link></div><p class="sec"><router-link :to="`/artefacts/${a.id}`">{{ t('tour.more') }}</router-link></p></div></div></q-page>
 </template>

@@ -27,5 +27,7 @@ export function useL () {
     if (!m) return d(s)
     return new Intl.DateTimeFormat(locale.value, { year: 'numeric', month: 'long', ...(m[3] && { day: 'numeric' }) }).format(new Date(+m[1], +m[2] - 1, +(m[3] || 1)))
   }
-  return { l, d, country, year, date, when, locale, t }
+  /** Two statements on one line; dates such as "г. пр.Хр." already end with a full stop. */
+  const join = (...parts) => parts.filter(Boolean).map((x) => String(x).replace(/\.$/, '')).join('. ')
+  return { l, d, join, country, year, date, when, locale, t }
 }

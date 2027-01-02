@@ -2,8 +2,8 @@
 import { computed, ref, watch, watchEffect } from 'vue'
 import { photosOf } from 'src/services/sources/media'
 import { useL } from 'src/composables/useL'
-/** One photograph with credit. When no file can be shown, a clearly drawn cover takes its place, never a fake photo. */
-const props = defineProps({ media: String, index: { type: Number, default: 0 }, name: String, ratio: { type: String, default: '4/3' }, credit: Boolean, fit: { type: String, default: 'cover' }, eager: Boolean })
+/** One photograph with credit. `decor` is for cards whose heading already names the picture. When no file can be shown, a clearly drawn cover takes its place, never a fake photo. */
+const props = defineProps({ media: String, index: { type: Number, default: 0 }, name: String, ratio: { type: String, default: '4/3' }, credit: Boolean, decor: Boolean, sizes: { type: String, default: '(max-width: 560px) 92vw, 320px' }, fit: { type: String, default: 'cover' }, eager: Boolean })
 const emit = defineEmits(['blank'])
 const { t, l } = useL()
 const photo = computed(() => (props.media ? photosOf(props.media)[props.index] : null))
@@ -25,8 +25,8 @@ const hue = computed(() => [...(props.media || props.name || 'x')].reduce((n, c)
 <template>
   <figure class="plate">
     <div class="frame" :class="[`h${hue}`, { contain: show && fit === 'contain' }]" :style="{ aspectRatio: ratio }">
-      <img v-if="show" :src="photo.src" :alt="name" :style="{ objectFit: fit }" :class="{ on: loaded }" :loading="eager ? 'eager' : 'lazy'" decoding="async" @load="loaded = true" @error="failed = true">
-      <div v-else class="cover" role="img" :aria-label="name">
+      <img v-if="show" :src="photo.src" :srcset="photo.srcset" :sizes="photo.srcset && sizes" :alt="decor ? '' : name" :width="photo.w" :height="photo.h" :style="{ objectFit: fit }" :class="{ on: loaded }" :loading="eager ? 'eager' : 'lazy'" :fetchpriority="eager ? 'high' : undefined" decoding="async" @load="loaded = true" @error="failed = true">
+      <div v-else class="cover" :role="decor ? undefined : 'img'" :aria-label="decor ? undefined : name" :aria-hidden="decor || undefined">
         <svg viewBox="0 0 100 100" aria-hidden="true"><path :d="cover" /></svg>
       </div>
     </div>

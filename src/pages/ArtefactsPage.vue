@@ -9,7 +9,7 @@ import PickSelect from 'src/components/common/PickSelect.vue'
 import SaveButton from 'src/components/common/SaveButton.vue'
 import EmptyState from 'src/components/common/EmptyState.vue'
 import { useL } from 'src/composables/useL'
-const store = useArtefactsStore(), route = useRoute(), router = useRouter(), { t, l, country, locale } = useL()
+const store = useArtefactsStore(), route = useRoute(), router = useRouter(), { t, l, join, country, locale } = useL()
 const f = computed(() => store.filters)
 watch(() => route.query, (q) => store.reset(Object.fromEntries(Object.entries(q).filter(([k]) => ['tag', 'type', 'civ', 'country', 'museum', 'period', 'custody', 'material'].includes(k)))), { immediate: true })
 const rows = computed(() => store.filtered(locale.value))
@@ -25,7 +25,7 @@ const clear = () => { store.reset(); router.replace({ query: {} }) }
       <PickSelect v-for="k in ['type', 'civ', 'period', 'material', 'country', 'museum', 'custody']" :key="k" v-model="f[k]" :label="t(`f.${k}`)" :options="o[k]" /><PickSelect v-model="f.sort" :label="t('f.sort')" :options="[['name', t('f.name')], ['old', t('f.old')], ['new', t('f.new')]]" @update:model-value="f.sort = $event || 'name'" /></div>
     <div class="chipbar"><button v-for="x in tags" :key="x" class="chip" :aria-pressed="f.tag === x" @click="f.tag = f.tag === x ? null : x">{{ t(`tag.${x}`) }}</button></div>
     <p class="res"><span role="status">{{ t('art.found', rows.length) }}</span> <button v-if="store.active" class="lnk" @click="clear">{{ t('f.clear') }}</button></p>
-    <div v-if="rows.length" class="grid"><RecordCard v-for="a in rows" :id="a.id" :key="a.id" kind="artefact" :name="a.name" :media="a.id" :line="`${l(a.date)}${a.civ ? '. ' + l(civMap[a.civ].name) : ''}`" :status="a.status"><SaveButton :id="a.id" round /></RecordCard></div>
+    <div v-if="rows.length" class="grid"><RecordCard :level="2" v-for="a in rows" :id="a.id" :key="a.id" kind="artefact" :name="a.name" :media="a.id" :line="join(l(a.date), a.civ && l(civMap[a.civ].name))" :status="a.status"><SaveButton :id="a.id" round /></RecordCard></div>
     <EmptyState v-else :title="t('f.none')" :text="t('f.noneText')" icon="search_off"><button class="btn main" @click="clear">{{ t('f.clear') }}</button></EmptyState>
   </q-page>
 </template>

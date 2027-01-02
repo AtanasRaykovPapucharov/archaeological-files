@@ -3,8 +3,8 @@ import { computed } from 'vue'
 import RabishaDisc from 'src/components/story/RabishaDisc.vue'
 import { useL } from 'src/composables/useL'
 /** Draws a piece of story evidence as the kind of paper it is. */
-const props = defineProps({ ev: Object, mini: Boolean })
-const { l, locale } = useL()
+defineProps({ ev: Object, mini: Boolean })
+const { l } = useL()
 const greek = ['ΤΟΝ ΔΕ ΔΙΣΚΟΝ ΟΥΔΕΙΣ', 'ΕΙΔΕΝ ΠΩΠΟΤΕ ΕΙ ΜΗ', 'Ο ΓΡΑΨΑΣ ΑΥΤΟΝ ΕΝ ΤΩ', 'ΒΙΒΛΙΩ ΤΩΝ ΚΤΗΜΑΤΩΝ']
 const lines = computed(() => [86, 72, 90, 64, 80, 40])
 </script>

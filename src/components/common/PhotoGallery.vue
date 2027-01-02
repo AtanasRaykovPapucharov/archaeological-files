@@ -12,17 +12,17 @@ const key = computed(() => `${props.media}:${i.value}`)
 </script>
 <template>
   <div>
-    <button class="open" :aria-label="t('media.zoom')" @click="zoom = true"><PhotoPlate :media="media" :index="i" :name="name" :ratio="ratio" :fit="fit" eager /></button>
+    <button class="open" :aria-label="t('media.zoom')" @click="zoom = true"><PhotoPlate :media="media" :index="i" :name="name" :ratio="ratio" :fit="fit" sizes="(max-width: 900px) 94vw, 700px" eager /></button>
     <div v-if="list.length" class="bar">
       <div v-if="list.length > 1" class="thumbs" role="group" :aria-label="t('media.views')">
-        <button v-for="(p, k) in list" :key="k" :class="{ on: k === i }" :aria-label="`${t('media.view')} ${k + 1}`" @click="i = k"><PhotoPlate :media="media" :index="k" :name="name" ratio="1" /></button>
+        <button v-for="(p, k) in list" :key="k" :class="{ on: k === i }" :aria-label="`${t('media.view')} ${k + 1}`" @click="i = k"><PhotoPlate :media="media" :index="k" :name="name" ratio="1" sizes="64px" decor /></button>
       </div>
       <p class="small muted cap"><strong v-if="list[i].cap">{{ l(list[i].cap) }}. </strong><a :href="list[i].page" target="_blank" rel="noopener">{{ list[i].by || 'Wikimedia Commons' }}</a>, {{ list[i].lic }}
         <button class="lnk" @click="col.togglePhoto(key)"><q-icon :name="col.photos.includes(key) ? 'bookmark' : 'bookmark_border'" /> {{ col.photos.includes(key) ? t('media.saved') : t('media.save') }}</button></p>
     </div>
     <p v-else class="small muted cap">{{ t('media.none') }}</p>
     <q-dialog v-model="zoom" maximized>
-      <div class="big" @click.self="zoom = false"><PhotoPlate :media="media" :index="i" :name="name" ratio="auto" fit="contain" credit eager class="bigp" />
+      <div class="big" @click.self="zoom = false"><PhotoPlate :media="media" :index="i" :name="name" ratio="auto" fit="contain" credit eager sizes="100vw" class="bigp" />
         <button class="btn x" @click="zoom = false"><q-icon name="close" />{{ t('common.close') }}</button></div>
     </q-dialog>
   </div>

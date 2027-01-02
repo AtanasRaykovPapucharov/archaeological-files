@@ -1,14 +1,20 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useAppStore } from 'src/stores/app'
 import { useDetectiveStore } from 'src/stores/detective'
-import GlobalSearch from 'src/components/common/GlobalSearch.vue'
 import { menu } from './menu'
 import { useL } from 'src/composables/useL'
+/** Search indexes the whole catalogue, so it loads on first use. */
+const GlobalSearch = defineAsyncComponent(() => import('src/components/common/GlobalSearch.vue'))
 const app = useAppStore(), det = useDetectiveStore(), { t, l } = useL()
-const drawer = ref(false)
+const drawer = ref(false), searchUsed = ref(false), route = useRoute(), router = useRouter()
+watch(() => app.searchOpen, (v) => { if (v) searchUsed.value = true })
+/** Browser tab: the page's own heading, except in the novel, where a scene name would say nothing. */
+const title = () => { const h = route.path === '/' ? '' : route.path === '/book' ? t('nav.book') : document.querySelector('#main h1')?.textContent.trim(); document.title = h ? `${h} | ${t('app.title')}` : t('app.title') }
+watch(() => app.locale, () => nextTick(title))
 const key = (e) => { if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !e.target.isContentEditable)) { e.preventDefault(); app.searchOpen = true } }
-onMounted(() => addEventListener('keydown', key)); onBeforeUnmount(() => removeEventListener('keydown', key))
+onMounted(async () => { addEventListener('keydown', key); await router.isReady(); await nextTick(); title(); if (!navigator.connection?.saveData) (window.requestIdleCallback || setTimeout)(() => import('pages/BookPage.vue')) }); onBeforeUnmount(() => removeEventListener('keydown', key))
 </script>
 <template>
   <q-layout view="hHh lpR fff">
@@ -29,13 +35,13 @@ onMounted(() => addEventListener('keydown', key)); onBeforeUnmount(() => removeE
         <button class="ib burger" :aria-label="t('nav.menu')" @click="drawer = !drawer"><q-icon name="menu" /></button>
       </div></div></q-header>
     <q-drawer v-model="drawer" side="right" overlay behavior="mobile" :width="310"><nav class="dr"><router-link to="/map" class="dm" @click="drawer = false"><q-icon name="public" />{{ t('nav.map') }}</router-link><section v-for="m in menu" :key="m.id"><h4>{{ t(`nav.g.${m.id}`) }}</h4><router-link v-for="[id, to, icon] in m.items" :key="id" :to="to" @click="drawer = false"><q-icon :name="icon" />{{ t(`nav.${id}`) }}</router-link></section></nav></q-drawer>
-    <q-page-container><main id="main" ref="main" tabindex="-1"><router-view v-slot="{ Component, route }"><transition name="fade" mode="out-in"><component :is="Component" :key="route.path" /></transition></router-view></main></q-page-container>
+    <q-page-container><div id="main" ref="main" tabindex="-1"><router-view v-slot="{ Component, route }"><transition name="fade" mode="out-in" @enter="title"><component :is="Component" :key="route.path" /></transition></router-view></div></q-page-container>
     <footer class="ft"><div class="wrap"><div><strong>{{ t('app.title') }}</strong><p>{{ t('foot.about') }}</p></div><div><strong>{{ t('foot.factT') }}</strong><p>{{ t('foot.fact') }}</p></div><div class="fl"><router-link to="/photos">{{ t('foot.credits') }}</router-link><router-link to="/timeline">{{ t('nav.timeline') }}</router-link><router-link to="/today">{{ t('nav.today') }}</router-link><router-link to="/journal">{{ t('nav.journal') }}</router-link></div></div></footer>
-    <GlobalSearch />
+    <GlobalSearch v-if="searchUsed" />
   </q-layout>
 </template>
 <style scoped>
-.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 8px; z-index: 9999; background: var(--gold); color: var(--goldink); padding: 10px 16px; } main { outline: 0; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 8px; z-index: 9999; background: var(--gold); color: var(--goldink); padding: 10px 16px; } #main { outline: 0; }
 .hd { display: flex; flex-wrap: nowrap !important; align-items: center; gap: clamp(8px, 2vw, 26px); min-height: 66px; } .brand { display: flex; gap: 12px; align-items: center; color: var(--ink); text-decoration: none; font: 400 1.22rem/1.1 var(--display); } .brand svg { width: 34px; flex: none; } @media (max-width: 420px) { .brand { font-size: 1.05rem; gap: 8px; } .tools .ib { width: 40px; } }
 .top { display: flex; gap: 2px; margin-left: auto; } .tl { border: 0; background: none; color: var(--ink2); min-height: 44px; padding: 8px 11px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 2px; font-size: .98rem; white-space: nowrap; } .tl:hover, .tl.router-link-active { color: var(--gold); }
 .ml { min-width: 300px; padding: 8px 0; } .ml strong { font-weight: 500; } .ml small { line-height: 1.3; } .ml .q-icon { color: var(--gold); } .ml :deep(.q-item__section--avatar) { min-width: 40px; }

@@ -2,12 +2,20 @@
 import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useQuasar } from 'quasar'
 import { arc } from 'src/services/map/geo'
+import { icons } from 'src/services/icons'
 import { useL } from 'src/composables/useL'
 /** Main atlas. Groups markers by screen distance so dense regions stay readable on globe and flat map alike. */
 const props = defineProps({ points: Array, selected: Object, projection: String, online: Boolean })
 const emit = defineEmits(['select', 'fail'])
 const { l, t } = useL(), $q = useQuasar(), el = ref(null), map = shallowRef(null)
 let eng, marks = [], ro
+const SVG = 'http://www.w3.org/2000/svg'
+/** Icon strings are "path@@style@@transform", several joined with "&&". */
+const glyph = (name) => {
+  const s = document.createElementNS(SVG, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true')
+  for (const part of icons[name].split('|')[0].split('&&')) { const [d, css, turn] = part.split('@@'), p = document.createElementNS(SVG, 'path'); p.setAttribute('d', d); if (css) p.style.cssText = css; if (turn) p.setAttribute('transform', turn); s.append(p) }
+  return s
+}
 const clearMarks = () => { marks.forEach((m) => m.remove()); marks = [] }
 const layout = () => {
   const m = map.value; if (!m) return
@@ -24,7 +32,7 @@ const layout = () => {
     const one = g.items.length === 1 ? g.items[0] : g.items.find((p) => p.key === props.selected?.key), b = document.createElement('button')
     const single = g.items.length === 1
     b.className = `mk${single ? '' : ' many'}${one && one.key === props.selected?.key ? ' on' : ''}`; b.style.setProperty('--c', eng.colors[(one || g.items[0]).cat])
-    if (single) { const i = document.createElement('i'); i.className = 'material-icons'; i.textContent = eng.icons[g.items[0].cat]; b.append(i); b.title = l(g.items[0].name); b.setAttribute('aria-label', l(g.items[0].name)) } else { b.textContent = g.items.length; b.title = g.items.slice(0, 6).map((p) => l(p.name)).join('\n'); b.setAttribute('aria-label', t('map.cluster', { n: g.items.length })) }
+    if (single) { b.append(glyph(eng.icons[g.items[0].cat])); b.title = l(g.items[0].name); b.setAttribute('aria-label', l(g.items[0].name)) } else { b.textContent = g.items.length; b.title = g.items.slice(0, 6).map((p) => l(p.name)).join('\n'); b.setAttribute('aria-label', t('map.cluster', { n: g.items.length })) }
     b.addEventListener('click', (e) => { e.stopPropagation(); if (single) return emit('select', g.items[0]); const ls = g.items.map((p) => p.at), spread = Math.max(...ls.map((a) => Math.abs(a.lng - ls[0].lng) + Math.abs(a.lat - ls[0].lat))); if (spread < 0.02 || m.getZoom() > 8) return emit('select', g.items[0], g.items); m.easeTo({ center: [ls.reduce((s, a) => s + a.lng, 0) / ls.length, ls.reduce((s, a) => s + a.lat, 0) / ls.length], zoom: m.getZoom() + 1.9 }) })
     const anchor = g.items[0].at
     // MapLibre positions the wrapper with `transform`; the button inside is free to rotate and scale
@@ -60,7 +68,7 @@ onBeforeUnmount(() => { ro?.disconnect(); clearMarks(); map.value?.remove() })
 <style scoped>.am { width: 100%; height: 100%; background: #070c16; } .body--light .am { background: #93a5a5; }</style>
 <style>
 .mkh:hover, .mkh:has(.on) { z-index: 9; }
-.mk { position: relative; width: 30px; height: 30px; border-radius: 50% 50% 50% 8%; rotate: -45deg; border: 2px solid #0d1626; background: var(--c); color: #0d1626; display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 0 3px 8px #0009; } .mk i { font-size: 17px; rotate: 45deg; } .mk:hover, .mk.on { z-index: 9; scale: 1.25; } .mk.on { border-color: #fff; }
+.mk { position: relative; width: 30px; height: 30px; border-radius: 50% 50% 50% 8%; rotate: -45deg; border: 2px solid #0d1626; background: var(--c); color: #0d1626; display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 0 3px 8px #0009; } .mk svg { width: 17px; height: 17px; fill: currentColor; rotate: 45deg; } .mk:hover, .mk.on { z-index: 9; scale: 1.25; } .mk.on { border-color: #fff; }
 .mk.many { rotate: 0deg; border-radius: 50%; width: 36px; height: 36px; background: #16243c; color: #f5ecd6; border-color: var(--c); font: 600 14px var(--ui); }
 @media (pointer: coarse) { .mk::after { content: ''; position: absolute; inset: -8px; } }
 </style>

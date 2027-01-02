@@ -1,7 +1,7 @@
 body { font-family: var(--ui); background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.55; letter-spacing: 0; overflow-x: clip; }
 body.body--dark, body.body--light { background: var(--bg); color: var(--ink); }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; letter-spacing: -.005em; margin: 0; line-height: 1.08; color: var(--ink); text-wrap: balance; }
-h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); } h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); } h3 { font-size: 1.35rem; line-height: 1.2; } h4 { font-size: 1.1rem; line-height: 1.25; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); } h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); } h3, .h3 { font-size: 1.35rem; line-height: 1.2; } h4, .h4 { font-size: 1.1rem; line-height: 1.25; }
 p { margin: 0 0 1em; } a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -38,3 +38,21 @@ dl.facts.sec { margin-top: var(--s4); }
 .q-page { min-height: 70vh; }
 .fade-enter-active { transition: opacity .22s ease; } .fade-leave-active { transition: opacity .1s ease; } .fade-enter-from, .fade-leave-to { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Scrollbars: a thin rail with a bronze runner and three grooves, like the drawers of an archive cabinet.
+   Any container can change the colours by setting --sb-* on itself. */
+:root { --sb: 14px; --sb-rail: rgba(208, 171, 98, .3); --sb-bed: #0d1626; --sb-run: #8c6a3f; --sb-hot: #d0ab62; --sb-cut: #0d1626; background: var(--sb-bed); scrollbar-gutter: stable; }
+:root[data-theme=light] { --sb-rail: rgba(90, 62, 20, .34); --sb-bed: #e8dec7; --sb-run: #94713e; --sb-hot: #6a4a12; --sb-cut: #f3ebd8; }
+.q-menu, .q-dialog, .q-drawer, .q-field, .rail, .tray, .info, .res { --sb: 12px; --sb-bed: transparent; }
+::-webkit-scrollbar { width: var(--sb); height: var(--sb); background: var(--sb-bed); }
+::-webkit-scrollbar-track:vertical { background: linear-gradient(var(--sb-rail) 0 0) center / 1px 100% no-repeat; }
+::-webkit-scrollbar-track:horizontal { background: linear-gradient(var(--sb-rail) 0 0) center / 100% 1px no-repeat; }
+::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 5px; background-color: var(--sb-run); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:vertical { min-height: 52px; background-image: linear-gradient(transparent calc(50% - 5px), var(--sb-cut) 0 calc(50% - 4px), transparent 0 calc(50% - .5px), var(--sb-cut) 0 calc(50% + .5px), transparent 0 calc(50% + 4px), var(--sb-cut) 0 calc(50% + 5px), transparent 0); }
+::-webkit-scrollbar-thumb:horizontal { min-width: 52px; background-image: linear-gradient(90deg, transparent calc(50% - 5px), var(--sb-cut) 0 calc(50% - 4px), transparent 0 calc(50% - .5px), var(--sb-cut) 0 calc(50% + .5px), transparent 0 calc(50% + 4px), var(--sb-cut) 0 calc(50% + 5px), transparent 0); }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--sb-hot); }
+::-webkit-scrollbar-corner { background: var(--sb-bed); } ::-webkit-resizer { background: linear-gradient(135deg, transparent 55%, var(--sb-run) 0 62%, transparent 0 74%, var(--sb-run) 0 81%, transparent 0); }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-color: var(--sb-run) transparent; } :root { scrollbar-color: var(--sb-run) var(--sb-bed); } .q-menu, .q-dialog *, .q-drawer *, .rail, .tray, .info, .res, textarea { scrollbar-width: thin; } }
+@media (pointer: coarse) { :root { scrollbar-gutter: auto; } :root, .q-menu, .q-dialog, .q-drawer, .q-field, .rail, .tray, .info, .res { --sb: 7px; } ::-webkit-scrollbar-thumb:vertical, ::-webkit-scrollbar-thumb:horizontal { border-width: 1px; background-image: none; } }
+@media (forced-colors: active) { ::-webkit-scrollbar-thumb { background-color: ButtonText; } }
+.q-menu, .q-drawer .q-drawer__content, .rail, .tray, .info, .res { overscroll-behavior: contain; }

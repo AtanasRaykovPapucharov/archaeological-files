@@ -5,7 +5,7 @@ const dancers = Array.from({ length: 13 }, (_, i) => (i * 360) / 13)
 const dots = Array.from({ length: 28 }, (_, i) => (i * 360) / 28)
 </script>
 <template>
-  <svg viewBox="0 0 400 400" role="img" aria-label="">
+  <svg viewBox="0 0 400 400" aria-hidden="true">
     <defs>
       <radialGradient :id="`m${uid}`" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#8fa58c" /><stop offset=".5" stop-color="#55756a" /><stop offset="1" stop-color="#26403d" /></radialGradient>
       <linearGradient :id="`s${uid}`" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf4de" /><stop offset="1" stop-color="#bfb18c" /></linearGradient>

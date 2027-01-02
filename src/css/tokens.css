@@ -30,8 +30,8 @@ body.body--dark {
 body.body--light {
   color-scheme: light;
   --bg: #e8dec7; --bg2: #ded2b6; --panel: #f3ebd8; --panel2: #e2d6bb;
-  --ink: #182135; --ink2: #3c4457; --muted: #626459;
-  --gold: #7d5816; --goldink: #fbf5e6; --wine: #6d1a2f; --winetext: #7d1f37; --bronze: #7a5a33;
+  --ink: #182135; --ink2: #3c4457; --muted: #53554b;
+  --gold: #714e10; --goldink: #fbf5e6; --wine: #6d1a2f; --winetext: #7d1f37; --bronze: #7a5a33;
   --rule: rgba(90, 62, 20, .32); --rule2: rgba(24, 33, 53, .14);
   --paper: #fbf5e4; --paperink: #241c12; --shade: rgba(60, 40, 10, .22);
 }

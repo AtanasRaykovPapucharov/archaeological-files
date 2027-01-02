@@ -56,5 +56,9 @@ for (const f of files('src').filter((x) => !/i18n|data/.test(x))) { const s = fs
 const need = (pre, list) => list.forEach((k) => B.has(`${pre}.${k}`) || bad(`key ${pre}.${k}`))
 need('type', [...artefacts.map((a) => a.type), ...sites.map((s) => s.kind), ...crimes.map((c) => c.kind)]); need('status', [...artefacts.map((a) => a.status), ...sites.map((s) => s.status || 'established'), ...mysteries.map((m) => m.cls)]); need('custody', artefacts.map((a) => a.custody)); need('auth', artefacts.map((a) => a.auth)); need('cstatus', crimes.map((c) => c.status)); need('evtype', evidence.map((e) => e.type)); need('prec', ['exact', 'approx', 'region', 'unknown'])
 
+// every icon name written in the code has its SVG in services/icons.js
+const mapped = new Set([...fs.readFileSync('src/services/icons.js', 'utf8').matchAll(/(\w+): mat[A-Z]/g)].map((m) => m[1]))
+for (const f of files('src')) { const s = fs.readFileSync(f, 'utf8'); for (const re of [/<q-icon name="(\w+)"/g, /\bicon="(\w+)"/g, /\bicon: '(\w+)'/g, /<q-icon :name="([^"]*'\w+'[^"]*)"/g, /\bicon: [^,'}]*\? ('\w+' : '\w+')/g, /'\/[a-z-]*(?:\?[^']*)?', ('\w+')\]/g]) for (const m of s.matchAll(re)) for (const k of /'/.test(m[1]) ? [...m[1].replace(/===? '\w+'/g, '').matchAll(/'(\w+)'/g)].map((x) => x[1]) : [m[1]]) if (!mapped.has(k)) bad(`${f}: icon ${k}`) }
+
 if (errors.length) { console.error([...new Set(errors)].join('\n')); process.exit(1) }
 console.log(`OK: ${artefacts.length} artefacts, ${sites.length} sites, ${museums.length} museums, ${mysteries.length} mysteries, ${crimes.length} crimes, ${articles.length} articles, ${timeline.length} timeline entries, ${scenes.length} scenes, ${evidence.length} evidence, ${B.size} UI keys in both languages.`)

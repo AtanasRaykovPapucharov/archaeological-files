@@ -13,7 +13,7 @@ import { menu } from 'src/layouts/menu'
 import DeskScene from 'src/components/story/DeskScene.vue'
 import RecordCard from 'src/components/common/RecordCard.vue'
 import PhotoPlate from 'src/components/common/PhotoPlate.vue'
-import MiniMap from 'src/components/map/MiniMap.vue'
+import WorldStrip from 'src/components/map/WorldStrip.vue'
 import { hasPhoto } from 'src/services/sources/media'
 import { recordOf } from 'src/services/records'
 import { useL } from 'src/composables/useL'
@@ -23,7 +23,7 @@ const withPhoto = mysteries.filter((m) => hasPhoto(m.img))
 const mystery = pickOfDay(withPhoto, 1), artefact = pickOfDay(artefacts.filter((a) => hasPhoto(a.id)), 2), civ = pickOfDay(civilizations.filter((c) => c.full), 3)
 const hidden = pickOfDay(sites.filter((s) => ['perperikon', 'uluburun', 'nan-madol', 'sveshtari', 'cahokia', 'great-zimbabwe', 'akrotiri', 'derinkuyu', 'lanse-aux-meadows', 'newgrange'].includes(s.id) && hasPhoto(`s-${s.id}`)), 4)
 const bulg = [['artefact', 'panagyurishte-treasure'], ['site', 'magura'], ['site', 'sveshtari'], ['artefact', 'varna-gold']].map(([kind, id]) => ({ ...recordOf(kind, id), kind, media: kind === 'site' ? `s-${id}` : id }))
-const points = sites.map((s) => ({ ...s.at, kind: 'site' }))
+const points = sites.map((s) => s.at)
 </script>
 <template>
   <q-page>
@@ -35,12 +35,12 @@ const points = sites.map((s) => ({ ...s.at, kind: 'site' }))
     </div></section>
 
     <section class="wrap sec0"><div class="dh"><h2>{{ t('home.today') }}</h2><span class="muted">{{ date(new Date()) }}</span><router-link to="/today">{{ t('home.challenge') }}</router-link></div>
-      <div class="td"><router-link :to="`/mysteries/${mystery.id}`" class="lead"><PhotoPlate :media="mystery.img" :name="l(mystery.name)" ratio="16/10" eager /><small>{{ t('home.mod') }}</small><h3>{{ l(mystery.name) }}</h3><p>{{ l(mystery.desc) }}</p></router-link>
-        <div class="tr"><router-link :to="`/artefacts/${artefact.id}`"><PhotoPlate :media="artefact.id" :name="l(artefact.name)" ratio="1" /><div><small>{{ t('home.aod') }}</small><h3>{{ l(artefact.name) }}</h3><p>{{ l(artefact.sig) }}</p></div></router-link>
-          <router-link :to="`/sites/${hidden.id}`"><PhotoPlate :media="`s-${hidden.id}`" :name="l(hidden.name)" ratio="1" /><div><small>{{ t('home.hidden') }}</small><h3>{{ l(hidden.name) }}</h3><p>{{ l(hidden.desc) }}</p></div></router-link>
+      <div class="td"><router-link :to="`/mysteries/${mystery.id}`" class="lead"><PhotoPlate :media="mystery.img" :name="l(mystery.name)" ratio="16/10" sizes="(max-width: 860px) 94vw, 640px" decor /><small>{{ t('home.mod') }}</small><h3>{{ l(mystery.name) }}</h3><p>{{ l(mystery.desc) }}</p></router-link>
+        <div class="tr"><router-link :to="`/artefacts/${artefact.id}`"><PhotoPlate :media="artefact.id" :name="l(artefact.name)" ratio="1" sizes="130px" decor /><div><small>{{ t('home.aod') }}</small><h3>{{ l(artefact.name) }}</h3><p>{{ l(artefact.sig) }}</p></div></router-link>
+          <router-link :to="`/sites/${hidden.id}`"><PhotoPlate :media="`s-${hidden.id}`" :name="l(hidden.name)" ratio="1" sizes="130px" decor /><div><small>{{ t('home.hidden') }}</small><h3>{{ l(hidden.name) }}</h3><p>{{ l(hidden.desc) }}</p></div></router-link>
           <router-link :to="`/civilizations/${civ.id}`"><div><small>{{ t('home.cod') }}</small><h3>{{ l(civ.name) }}</h3><p>{{ l(civ.desc) }}</p></div></router-link></div></div></section>
 
-    <section class="mapb"><MiniMap :points="points" :center="[22, 30]" :zoom="1.35" class="mm" still /><div class="wrap"><div class="mt"><h2>{{ t('home.mapT', { a: sites.length, b: museums.length }) }}</h2><p>{{ t('home.mapL') }}</p><router-link class="btn main" to="/map">{{ t('home.map') }}</router-link></div></div></section>
+    <section class="mapb"><WorldStrip :points="points" class="mm" /><div class="wrap"><div class="mt"><h2>{{ t('home.mapT', { a: sites.length, b: museums.length }) }}</h2><p>{{ t('home.mapL') }}</p><router-link class="btn main" to="/map">{{ t('home.map') }}</router-link></div></div></section>
 
     <section class="wrap sec0"><div class="dh"><h2>{{ t('home.bg') }}</h2><router-link to="/artefacts?tag=bulgaria">{{ t('home.all') }}</router-link></div><div class="grid"><RecordCard v-for="a in bulg" :id="a.id" :key="a.id" :kind="a.kind" :name="a.name" :media="a.media" :line="l(a.date)" /></div></section>
 

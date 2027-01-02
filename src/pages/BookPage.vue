@@ -5,7 +5,7 @@ import { useBookStore } from 'src/stores/book'
 import { useEvidenceStore } from 'src/stores/evidence'
 import { useDetectiveStore } from 'src/stores/detective'
 import { useUserStore } from 'src/stores/user'
-import { chapters, endings, sceneMap } from 'src/data/chapters'
+import { chapters, endings } from 'src/data/chapters'
 import { puzzleMap, evidenceMap, suspects, keyEvidence } from 'src/data/investigations'
 import { routeOf } from 'src/services/links'
 import PhotoPlate from 'src/components/common/PhotoPlate.vue'
@@ -38,7 +38,7 @@ const last = computed(() => book.log.slice(-6).reverse())
 </script>
 <template>
   <q-page class="book">
-    <div v-if="scene.img && noPic !== scene.img" class="hero"><PhotoPlate :key="scene.img" :media="scene.img" :name="l(scene.place)" ratio="auto" eager class="hp" @blank="noPic = scene.img" /></div>
+    <div v-if="scene.img && noPic !== scene.img" class="hero"><PhotoPlate :key="scene.img" :media="scene.img" :name="l(scene.place)" ratio="auto" sizes="100vw" eager class="hp" @blank="noPic = scene.img" /></div>
     <div class="wrap lay">
       <article ref="top" tabindex="-1" :class="{ up: scene.img && noPic !== scene.img }">
         <p class="meta mono">{{ t('book.chapter') }} {{ scene.ch }}: {{ l(ch.title) }}</p>
@@ -48,7 +48,7 @@ const last = computed(() => book.log.slice(-6).reverse())
         <blockquote v-if="scene.doc" class="doc">{{ l(scene.doc) }}</blockquote>
 
         <PuzzleCard v-if="puzzle" :key="puzzle.id + book.runs" :puzzle="puzzle" class="blk" @solved="solved" />
-        <div v-if="gained.length" class="blk got" role="status"><h4>{{ t('book.gained') }}</h4><div class="gl"><div v-for="g in gained" :key="g"><EvidenceArt :ev="evidenceMap[g]" /><strong>{{ l(evidenceMap[g].title) }}</strong><p class="small">{{ l(evidenceMap[g].detail) }}</p></div></div></div>
+        <div v-if="gained.length" class="blk got" role="status"><h2 class="h4">{{ t('book.gained') }}</h2><div class="gl"><div v-for="g in gained" :key="g"><EvidenceArt :ev="evidenceMap[g]" /><strong>{{ l(evidenceMap[g].title) }}</strong><p class="small">{{ l(evidenceMap[g].detail) }}</p></div></div></div>
 
         <section v-if="scene.deduce" class="blk ded">
           <h2>{{ t('deduce.title') }}</h2><p>{{ t('deduce.who') }}</p>
@@ -67,10 +67,10 @@ const last = computed(() => book.log.slice(-6).reverse())
         <aside v-if="scene.fact" class="fact blk"><q-icon name="verified" /><div><strong>{{ t('book.fact') }}</strong><p>{{ l(scene.fact.text) }}</p><router-link :to="routeOf(...scene.fact.to)">{{ t('book.factMore') }}</router-link></div></aside>
       </article>
       <aside class="side">
-        <h3>{{ t('book.chapters') }}</h3><ol><li v-for="c in chapters" :key="c.n" :class="{ now: c.n === scene.ch, later: c.n > scene.ch }"><span class="mono">{{ c.n }}</span>{{ c.n <= scene.ch ? l(c.title) : '…' }}</li></ol>
+        <h2 class="h3">{{ t('book.chapters') }}</h2><ol><li v-for="c in chapters" :key="c.n" :class="{ now: c.n === scene.ch, later: c.n > scene.ch }"><span class="mono">{{ c.n }}</span>{{ c.n <= scene.ch ? l(c.title) : '…' }}</li></ol>
         <p class="small">{{ t('book.evidence', { a: ev.items.length, b: Object.keys(evidenceMap).length }) }}<br>{{ t('book.key', { a: ev.items.filter((x) => keyEvidence.includes(x)).length }) }}</p>
         <div class="lk"><router-link to="/case">{{ t('nav.case') }}</router-link><router-link to="/board">{{ t('nav.board') }}</router-link><router-link to="/suspects">{{ t('nav.suspects') }}</router-link></div>
-        <template v-if="last.length"><h4>{{ t('book.decisions') }}</h4><ul class="plain small"><li v-for="(x, i) in last" :key="i">{{ x.text ? l(x.text) : `${t('deduce.accused')}: ${l(suspects.find((s) => s.id === x.accused)?.name)}` }}</li></ul></template>
+        <template v-if="last.length"><h3 class="h4">{{ t('book.decisions') }}</h3><ul class="plain small"><li v-for="(x, i) in last" :key="i">{{ x.text ? l(x.text) : `${t('deduce.accused')}: ${l(suspects.find((s) => s.id === x.accused)?.name)}` }}</li></ul></template>
         <div class="row2 ts"><span class="small muted">{{ t('book.size') }}</span><button v-for="s in [1, 1.15, 1.3]" :key="s" class="chip" :aria-pressed="user.textSize === s" :aria-label="`${t('book.size')} ${s}`" @click="user.textSize = s"><span :style="{ fontSize: s + 'em' }">А</span></button></div>
         <button class="btn quiet" @click="restart"><q-icon name="restart_alt" />{{ t('book.restart') }}</button><p class="small muted fic">{{ t('book.fiction') }}</p>
       </aside>
@@ -87,6 +87,6 @@ article { outline: 0; max-width: 760px; } .up { margin-top: -96px; position: rel
 .got { background: var(--bg2); padding: 18px; } .gl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-top: 12px; } .gl strong { display: block; padding-top: 8px; line-height: 1.25; } .gl p { margin: 4px 0 0; color: var(--ink2); }
 .fact { display: flex; gap: 14px; border: 1px solid var(--rule2); padding: 16px 18px; } .fact .q-icon { color: #6fa37c; font-size: 24px; } .fact p { margin: 4px 0 6px; }
 .sus { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-bottom: 20px; } .sus button { border: 3px solid transparent; background: var(--panel); color: var(--ink); padding: 0 0 8px; cursor: pointer; font-size: .88rem; line-height: 1.2; } .sus span { display: block; padding: 8px 6px 0; } .sus .on { border-color: var(--wine); background: var(--wine); color: #fff; } .prf { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; } .ded h2 { margin-bottom: 8px; }
-.side { align-self: start; position: sticky; top: 90px; } @media (max-width: 960px) { .side { position: static; border-top: 1px solid var(--rule); padding-top: 24px; } } ol { list-style: none; padding: 0; margin: 12px 0 18px; } ol li { display: flex; gap: 12px; padding: 5px 0; color: var(--ink2); } .now { color: var(--gold); font-weight: 600; } .later { opacity: .5; } .lk { display: grid; gap: 6px; margin-bottom: 20px; } .side h4 { margin-bottom: 8px; } .ts { margin: 20px 0 14px; } .fic { margin-top: 16px; }
+.side { align-self: start; position: sticky; top: 90px; } @media (max-width: 960px) { .side { position: static; border-top: 1px solid var(--rule); padding-top: 24px; } } ol { list-style: none; padding: 0; margin: 12px 0 18px; } ol li { display: flex; gap: 12px; padding: 5px 0; color: var(--ink2); } .now { color: var(--gold); font-weight: 600; } .later { color: var(--muted); } .lk { display: grid; gap: 6px; margin-bottom: 20px; } .side .h4 { margin-bottom: 8px; } .ts { margin: 20px 0 14px; } .fic { margin-top: 16px; }
 .end li { display: flex; gap: 8px; flex-wrap: wrap; }
 </style>

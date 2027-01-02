@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useQuasar } from 'quasar'
 import { arc } from 'src/services/map/geo'
 /** Small map for detail pages: points, an optional journey line and an optional extent box. */
-const props = defineProps({ points: { type: Array, default: () => [] }, center: Array, zoom: { type: Number, default: 2.4 }, path: Boolean, box: Array, still: Boolean })
+const props = defineProps({ points: { type: Array, default: () => [] }, center: Array, zoom: { type: Number, default: 2.4 }, path: Boolean, box: Array })
 const $q = useQuasar(), el = ref(null), map = shallowRef(null), failed = ref(false)
 let eng, marks = [], io
 const draw = () => {
@@ -29,7 +29,7 @@ const start = async () => {
   try {
     eng = await import('./engine.js')
     if (!el.value) return
-    const m = new eng.maplibregl.Map({ container: el.value, style: eng.style($q.dark.isActive, 'mercator', false), center: props.center || [20, 35], zoom: props.zoom, minZoom: 0.6, maxZoom: 9, attributionControl: false, cooperativeGestures: false, interactive: !props.still, scrollZoom: false })
+    const m = new eng.maplibregl.Map({ container: el.value, style: eng.style($q.dark.isActive, 'mercator', false), center: props.center || [20, 35], zoom: props.zoom, minZoom: 0.6, maxZoom: 9, attributionControl: false, cooperativeGestures: false, scrollZoom: false })
     m.on('load', () => { map.value = m; draw(); frame(false) })
   } catch { failed.value = true }
 }

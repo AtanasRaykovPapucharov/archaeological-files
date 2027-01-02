@@ -50,7 +50,7 @@ const showNote = (i) => finished.value || revealed.value.includes(i)
 </script>
 <template>
   <section class="pz" :class="{ paper: puzzle.paper || lab }">
-    <header><h3>{{ l(puzzle.title) }}</h3><p>{{ puzzle.ask ? l(puzzle.ask) : t('lab.ask') }}</p></header>
+    <header><h2 class="h3">{{ l(puzzle.title) }}</h2><p>{{ puzzle.ask ? l(puzzle.ask) : t('lab.ask') }}</p></header>
 
     <div v-if="kind === 'mark'" class="lines">
       <button v-for="(x, i) in puzzle.lines" :key="i" :aria-pressed="picked.includes(i) || (finished && x[1])" :class="{ sel: picked.includes(i) || (finished && x[1]), no: revealed.includes(i) && !x[1] }" :disabled="finished" @click="toggle(i)">
@@ -73,7 +73,7 @@ const showNote = (i) => finished.value || revealed.value.includes(i)
   </section>
 </template>
 <style scoped>
-.pz { border: 1px solid var(--rule); background: var(--panel); padding: clamp(16px, 3vw, 28px); } .pz.paper { background: var(--paper); color: var(--paperink); } .paper h3 { color: var(--paperink); } header p { margin: 8px 0 16px; }
+.pz { border: 1px solid var(--rule); background: var(--panel); padding: clamp(16px, 3vw, 28px); } .pz.paper { background: var(--paper); color: var(--paperink); } .paper .h3 { color: var(--paperink); } header p { margin: 8px 0 16px; }
 .lines { display: grid; gap: 4px; } .lines button { display: flex; gap: 12px; text-align: left; border: 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); background: none; color: inherit; padding: 12px 8px; cursor: pointer; min-height: 48px; } .lines button:disabled { cursor: default; } .lines button:not(:disabled):hover { background: color-mix(in srgb, var(--gold) 16%, transparent); } .lines .q-icon { font-size: 22px; flex: none; margin-top: 1px; }
 .lines .sel { background: color-mix(in srgb, var(--wine) 20%, transparent); } .sel .q-icon { color: #a52b47; } .body--dark .pz:not(.paper) .sel .q-icon { color: var(--winetext); } .no > span { opacity: .72; } small { display: block; font-size: .9rem; margin-top: 4px; font-style: italic; }
 .sc { position: relative; aspect-ratio: 1000/620; } .sp { position: absolute; border: 2px solid transparent; background: none; cursor: pointer; } .sp:hover, .sp:focus-visible { border-color: #fff8; } .sp.seen { border-color: #ffffffaa; border-style: dashed; } .sp.ok { border: 3px solid #ff5f7c; }

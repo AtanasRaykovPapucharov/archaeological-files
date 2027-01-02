@@ -8,12 +8,14 @@
     "dev": "quasar dev",
     "build": "quasar build",
     "validate": "node tests/validate-content.mjs",
-    "test": "node tests/validate-content.mjs && node tests/story-paths.mjs",
+    "test": "eslint . && node tests/validate-content.mjs && node tests/story-paths.mjs",
     "media": "node scripts/fetch-media.mjs",
-    "build:hosted": "VITE_ONLINE_TILES=false VITE_LOCAL_PHOTOS=true quasar build"
+    "build:hosted": "VITE_ONLINE_TILES=false VITE_LOCAL_PHOTOS=true quasar build",
+    "lint": "eslint .",
+    "geo": "node scripts/build-geo.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": "22.x || 24.x"
   },
   "dependencies": {
     "@fontsource-variable/commissioner": "^6.0.2",
@@ -24,13 +26,17 @@
     "maplibre-gl": "^6.23.1",
     "pinia": "^3.0.4",
     "quasar": "^2.37.0",
-    "topojson-client": "^3.1.0",
     "vue": "^3.5.49",
     "vue-i18n": "^11.7.3",
-    "vue-router": "^4.6.5",
-    "world-atlas": "^2.0.2"
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
-    "@quasar/app-vite": "^2.6.2"
+    "@eslint/js": "^10.0.1",
+    "@quasar/app-vite": "^2.6.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

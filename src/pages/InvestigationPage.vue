@@ -10,7 +10,7 @@ import EmptyState from 'src/components/common/EmptyState.vue'
 import PickSelect from 'src/components/common/PickSelect.vue'
 import RefLink from 'src/components/common/RefLink.vue'
 import { useL } from 'src/composables/useL'
-const $q = useQuasar(), det = useDetectiveStore(), ev = useEvidenceStore(), book = useBookStore(), { t, l, date } = useL()
+const $q = useQuasar(), det = useDetectiveStore(), ev = useEvidenceStore(), book = useBookStore(), { t, l, join, date } = useL()
 const tab = ref('files'), tabs = ['files', 'evidence', 'witnesses', 'compare', 'theory']
 const files = computed(() => cases.map((c) => ({ ...c, state: det.caseState(c) })))
 const open = ref(null), obs = ref(''), type = ref(null)
@@ -33,7 +33,7 @@ const solvedPuzzles = computed(() => puzzles.filter((p) => det.solved(p.id)))
 <template>
   <q-page class="wrap page">
     <header class="head"><h1>{{ t('case.title') }}</h1><p>{{ t('case.lead') }}</p></header>
-    <div class="chipbar" role="tablist"><button v-for="x in tabs" :key="x" role="tab" class="chip" :aria-selected="tab === x" @click="tab = x">{{ t(`case.tab.${x}`) }}</button><router-link class="chip" to="/board"><q-icon name="hub" />{{ t('nav.board') }}</router-link></div>
+    <div class="row2"><div class="chipbar" role="tablist" :aria-label="t('case.title')"><button v-for="x in tabs" :key="x" role="tab" class="chip" :aria-selected="tab === x" @click="tab = x">{{ t(`case.tab.${x}`) }}</button></div><router-link class="chip" to="/board"><q-icon name="hub" />{{ t('nav.board') }}</router-link></div>
 
     <section v-if="tab === 'files'" class="sec files">
       <article v-for="c in files" :key="c.id" class="file">
@@ -69,7 +69,7 @@ const solvedPuzzles = computed(() => puzzles.filter((p) => det.solved(p.id)))
 
     <section v-else class="sec cols">
       <div><h2>{{ t('case.theories') }}</h2><p v-if="!det.hypotheses.length" class="muted">{{ t('case.noTheory') }}</p>
-        <article v-for="h in det.hypotheses" :key="h.id" class="panel th"><h3>{{ l(suspectMap[h.who].name) }}</h3><p>{{ h.text }}</p><p class="small muted">{{ date(h.at) }}. {{ t('case.support') }}: {{ h.support.map((x) => l(evidenceMap[x].title)).join(', ') || t('common.none') }}</p><button class="btn quiet" @click="det.removeHypothesis(h.id)">{{ t('common.delete') }}</button></article>
+        <article v-for="h in det.hypotheses" :key="h.id" class="panel th"><h3>{{ l(suspectMap[h.who].name) }}</h3><p>{{ h.text }}</p><p class="small muted">{{ join(date(h.at), t('case.support')) }}: {{ h.support.map((x) => l(evidenceMap[x].title)).join(', ') || t('common.none') }}</p><button class="btn quiet" @click="det.removeHypothesis(h.id)">{{ t('common.delete') }}</button></article>
         <template v-if="solvedPuzzles.length"><h3 class="sec">{{ t('case.learned') }}</h3><div class="chipbar"><RefLink v-for="p in solvedPuzzles" :key="p.id" :kind="p.learn[0]" :id="p.learn[1]" /></div></template></div>
       <form class="panel" @submit.prevent="addTheory"><h3>{{ t('case.newTheory') }}</h3><PickSelect v-model="who" :label="t('case.suspect')" :options="suspects.map((s) => [s.id, l(s.name)])" /><q-input v-model="why" outlined autogrow type="textarea" :label="t('case.why')" maxlength="600" /><button type="button" class="btn main" @click="addTheory">{{ t('case.addTheory') }}</button></form>
     </section>
